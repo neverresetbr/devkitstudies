@@ -36,7 +36,10 @@ Same save, same spot, ~9 minutes, no experimental changes.
 
 ## Read more
 
-📄 **[Full study, run by run → `study/2026-11-28-iconic.md`](study/2026-11-28-iconic.md)**
+| | |
+|---|---|
+| 📄 **[Runs, one by one](study/2026-11-28-iconic.md)** | the seven test runs of 2026-11-28: change, outcome, next step |
+| 📊 **[What the game does on PC](study/observations.md)** | measured observations: frame budget, memory, texture budget, pipelines, the dither mask, the terrain |
 
 ---
 
