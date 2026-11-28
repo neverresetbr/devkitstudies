@@ -1,30 +1,44 @@
 # devkitstudies
 
-Estudo do **ICONIC**: um port de PC experimental, feito a partir do VIctory-NVIDIA (o tradutor que roda no Windows
-um jogo de Xbox Series a partir do dump do próprio usuário). Este repositório guarda **só o estudo**: o que foi
-testado, o que foi medido, o que deu certo e o que não deu.
+> Field notes from **ICONIC**, an experimental PC port built on top of VIctory-NVIDIA, the translation layer that
+> runs an Xbox Series title on Windows from the user's own dump.
 
-Não tem aqui:
-- arquivos, código ou imagens do jogo;
-- material da documentação do console (só descrições em palavras próprias do que foi testado no PC);
-- binários.
+This repository holds **the study only**: what was tested, what was measured, what worked and what did not.
 
-## Onde está
-| Defeito | Situação | Detalhe |
-|---|---|---|
-| Areia / chão preto de perto | **aberto** | pista forte: o pedido de páginas da textura virtual do terreno não volta para o jogo |
-| Texturas piscando (mundo e personagem) | **aberto** | duas causas candidatas: máscara de pontilhado ignorada, e placa sem espaço para texturas |
-| Veículos e árvores verdes | **aberto** | provável: placa sem espaço para texturas (tapa-buraco no lugar da textura) |
-| Tela cinza com pipelines prontos de computação | **resolvido** (mudança desligada) | ver o estudo |
-
-## Medida de base (mesmo save, mesmo lugar, ~9 min)
-Series X 1440p, DLSS Performance, geração de quadros 2x, sem limite de fps, tela cheia. Ryzen 7 9800X3D, RTX 5070 12 GB, 32 GB.
-
-| Medida | Valor |
+| | |
 |---|---|
-| Quadros desenhados por segundo (mediana) | 20,0 |
-| p10 / p90 | 14,6 / 26,8 |
-| Memória comprometida (máx.) | 87 % |
-| Memória da placa (máx.) | 10,1 GB |
+| **Base** | VIctory-NVIDIA `63b902f` |
+| **Test rig** | Ryzen 7 9800X3D · RTX 5070 12 GB · 32 GB DDR5 · Windows 11 |
+| **Test setup** | Series X profile · 1440p · DLSS Performance · frame generation 2x · uncapped · fullscreen |
+| **Method** | one change at a time, same save, same spot, ~3 minutes per run, numbers from the program's own log |
 
-Estudo completo, partida por partida: [estudo/2026-11-28-iconic.md](estudo/2026-11-28-iconic.md).
+---
+
+## Status
+
+| Issue | Status | Lead |
+|---|:---:|---|
+| Black sand / ground near the camera | 🔴 open | The terrain's virtual-texture page requests never reach the game's CPU |
+| Flickering textures (world and player) | 🔴 open | A per-pixel dither mask the translator ignored, or a full texture budget on the card |
+| Green vehicles and trees | 🔴 open | Most likely the full texture budget (placeholder texture shown instead of the real one) |
+| Grey world with prebuilt compute pipelines | 🟢 contained | The change is off by default until it can be checked pipeline by pipeline |
+
+## Baseline
+
+Same save, same spot, ~9 minutes, no experimental changes.
+
+| Metric | Value |
+|---|---:|
+| Rendered frames per second (median) | **20.0** |
+| 10th / 90th percentile | 14.6 / 26.8 |
+| Peak system commit | 87 % |
+| Peak video memory | 10.1 GB |
+
+## Read more
+
+📄 **[Full study, run by run → `study/2026-11-28-iconic.md`](study/2026-11-28-iconic.md)**
+
+---
+
+<sub>No game files, code or assets are included. Console documentation was used only as a behavioural reference and is
+not reproduced here; everything below is described in our own words from tests on PC.</sub>
